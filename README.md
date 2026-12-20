@@ -8,30 +8,42 @@ Generate consistent blog post cover images from a [Heroicons](https://heroicons.
 
 AI image generators are great until you run out of credits, need dozens of consistent images for a blog archive, or just want something you can regenerate for free, forever. This produces a clean, on-brand cover image (an icon on a solid background with a small accent badge) in under a second, fully offline after install.
 
+## Install
+
+It is not published on the npm registry, so install it from a checkout:
+
+```bash
+git clone https://github.com/diogocouto18/blog-cover-generator
+cd blog-cover-generator
+npm ci
+npm run build
+npm install -g .   # puts `blog-cover-generator` on your PATH (keep the checkout: it links to it)
+
+# One-time: download the Chromium build used for rendering (~150MB)
+blog-cover-generator install-browser
+```
+
+Without the global install, run it from the checkout with `node dist/generate-cover.js` instead of `blog-cover-generator`.
+
 ## Usage
 
 ```bash
-# One-time: download the Chromium build used for rendering (~150MB)
-npx blog-cover-generator install-browser
-
-npx blog-cover-generator <slug> <heroicon-name> [out-dir]
+blog-cover-generator <slug> <heroicon-name> [out-dir]
 ```
 
 Example:
 
 ```bash
-npx blog-cover-generator my-first-post server ./covers
+blog-cover-generator my-first-post server ./covers
 # -> ./covers/my-first-post.png
 ```
-
-Or install it globally / as a dev dependency: `npm install -g blog-cover-generator` (or `npm install -D blog-cover-generator`).
 
 Run `blog-cover-generator --list-icons` to print every valid icon name (also browsable at [heroicons.com](https://heroicons.com)), `--help` for all options and `--version` for the version.
 
 ### Customizing colors and size
 
 ```bash
-npx blog-cover-generator my-post rocket-launch \
+blog-cover-generator my-post rocket-launch \
   --width 1600 --height 900 \
   --bg "#111111" --fg "#FFFFFF" --accent "#FF5C00"
 ```
@@ -69,7 +81,7 @@ hardening-ssh shield-check
 EOT
 
 while read -r slug icon; do
-  npx blog-cover-generator "$slug" "$icon" ./covers --bg "#0A0D16" --accent "#1E9BFF" || echo "FAILED: $slug" >&2
+  blog-cover-generator "$slug" "$icon" ./covers --bg "#0A0D16" --accent "#1E9BFF" || echo "FAILED: $slug" >&2
 done < posts.txt
 # -> ./covers/intro-to-docker.png, ./covers/monitoring-with-grafana.png, ...
 ```
@@ -85,7 +97,7 @@ Each invocation launches its own browser (about a second each), which is fine fo
 
 ## Troubleshooting
 
-**"Chromium is not installed"** - the browser is not downloaded by `npm install`. Run `blog-cover-generator install-browser` once (`npm run install-browser` in a checkout).
+**"Chromium is not installed"** - the browser is not downloaded by `npm ci`. Run `blog-cover-generator install-browser` once (`npm run install-browser` in a checkout).
 
 **The Chromium download fails or hangs** - it is fetched from the Playwright CDN (~150MB). Behind a proxy, set `HTTPS_PROXY` before running `install-browser`. To use a shared location (for example in CI or Docker), set `PLAYWRIGHT_BROWSERS_PATH` to the same directory for both the install and the run. On a minimal Linux image, Chromium may also need system libraries; install them with `npx playwright-core install-deps chromium` (requires root).
 
@@ -98,7 +110,7 @@ Each invocation launches its own browser (about a second each), which is fine fo
 ## Requirements
 
 - Node.js 18+
-- A Chromium binary (~150MB), downloaded explicitly once with `blog-cover-generator install-browser` (it is not fetched during `npm install`)
+- A Chromium binary (~150MB), downloaded explicitly once with `blog-cover-generator install-browser` (it is not fetched during `npm ci`)
 
 ## Development
 
