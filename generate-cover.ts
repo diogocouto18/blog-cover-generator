@@ -208,7 +208,7 @@ async function main(): Promise<void> {
     browser = await chromium.launch()
   } catch (error) {
     if (error instanceof Error && /Executable doesn't exist/.test(error.message)) {
-      throw new CliError('Chromium is not installed. First-run setup: blog-cover-generator install-browser (npx blog-cover-generator install-browser)')
+      throw new CliError('Chromium is not installed. First-run setup: blog-cover-generator install-browser (or npm run install-browser in a checkout)')
     }
     if (error instanceof Error && /browserType\.launch/.test(error.message)) {
       throw new CliError(`Chromium failed to launch: ${error.message.split('\n')[0]}`)
